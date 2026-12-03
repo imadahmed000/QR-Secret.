@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Encrypt messages locally and share them as QR codes.">
+  <title>QR Secret — Private messages, protected</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">◇</span> QR <b>Secret</b></a>
+    <span class="security-pill"><span class="dot"></span> AES-256-GCM</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="spark">✦</span> PRIVATE MESSAGING, SIMPLIFIED</div>
+      <h1>Your message.<br><span>Only for their eyes.</span></h1>
+      <p class="intro">Encrypt a message into a QR code, share it anywhere, and let only someone with your password read it.</p>
+    </section>
+
+    <section class="workspace">
+      <nav class="tabs" aria-label="QR actions">
+        <button class="tab active" data-tab="encrypt">↗ Create encrypted QR</button>
+        <button class="tab" data-tab="decrypt">⌕ Decrypt a QR</button>
+      </nav>
+
+      <section id="encrypt-panel" class="panel">
+        <div class="panel-heading">
+          <div><h2>Create a secret message</h2><p>Your message is encrypted on this device.</p></div>
+          <span class="step">01 / ENCRYPT</span>
+        </div>
+        <label for="message">YOUR MESSAGE</label>
+        <textarea id="message" rows="5" maxlength="1800" placeholder="Write your private message here..."></textarea>
+        <div class="field-row">
+          <label for="password">PASSWORD</label>
+          <span class="hint">Use a long, unique password</span>
+        </div>
+        <input id="password" type="password" autocomplete="new-password" placeholder="Enter a strong password">
+        <div class="field-row">
+          <label for="confirm-password">CONFIRM PASSWORD</label>
+        </div>
+        <input id="confirm-password" type="password" autocomplete="new-password" placeholder="Enter the same password again">
+        <button id="create-btn" class="primary">Generate encrypted QR <span>→</span></button>
+        <p id="encrypt-status" class="status" role="status"></p>
+        <div id="qr-result" class="qr-result hidden">
+          <div class="qr-frame"><div id="qrcode"></div></div>
+          <div class="qr-info"><strong>Your encrypted QR is ready</strong><p>Download this image and send it to your recipient. Share the password separately.</p>
+            <button id="download-btn" class="secondary">↓ Download QR image</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="decrypt-panel" class="panel hidden">
+        <div class="panel-heading">
+          <div><h2>Unlock a message</h2><p>Choose the QR image you received.</p></div>
+          <span class="step">02 / DECRYPT</span>
+        </div>
+        <label class="upload" for="qr-file"><span class="upload-icon">▧</span><strong>Choose QR image</strong><small>PNG, JPG or WEBP</small><input id="qr-file" type="file" accept="image/*"></label>
+        <p id="scan-status" class="status" role="status"></p>
+        <label for="decrypt-password">PASSWORD</label>
+        <input id="decrypt-password" type="password" autocomplete="current-password" placeholder="Enter the password shared with you">
+        <button id="decrypt-btn" class="primary">Decrypt message <span>→</span></button>
+        <div id="message-result" class="message-result hidden">
+          <div class="result-label">DECRYPTED MESSAGE</div>
+          <pre id="decrypted-message"></pre>
+        </div>
+      </section>
+    </section>
+
+    <section class="trust-row">
+      <div><span>01</span><strong>Local encryption</strong><small>Messages stay in your browser.</small></div>
+      <div><span>02</span><strong>Password protected</strong><small>Only the right password unlocks it.</small></div>
+      <div><span>03</span><strong>Share anywhere</strong><small>Send QR images through WhatsApp or email.</small></div>
+    </section>
+    <footer><span>QR Secret</span><span>Encryption happens on your device · No account required</span></footer>
+  </main>
+</body>
+</html>
